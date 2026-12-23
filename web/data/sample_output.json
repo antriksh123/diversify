@@ -1,0 +1,275 @@
+{
+  "company_name": "Aether Precision Components Ltd (Mock Sample)",
+  "ticker_or_status": "DRHP Draft",
+  "sector": "Specialty Manufacturing",
+  "filing_type": "DRHP",
+  "filing_url": null,
+  "executive_summary": "Reported revenue increased from ₹840.00 Cr in FY23 (DRHP p. 196) to ₹1,440.00 Cr in FY26 (DRHP p. 204), while reported PAT moved from ₹76.00 Cr to ₹169.00 Cr over the same period. Key documented disclosures include customer concentration among the top five OEMs and raw material price sensitivity.",
+  "raw_financials": [
+    {
+      "fiscal_year": "FY23",
+      "revenue": 840.0,
+      "ebitda": 142.8,
+      "ebit": 118.0,
+      "pat": 76.0,
+      "total_debt": 165.0,
+      "equity": 420.0,
+      "tangible_net_worth": 405.0,
+      "cash_and_equivalents": 62.0,
+      "total_assets": 780.0,
+      "current_liabilities": 170.0,
+      "gross_interest_expense": 17.5,
+      "ocf": 92.0,
+      "capex": 44.0,
+      "accounts_receivable": 98.0,
+      "market_cap": null,
+      "share_price": null,
+      "diluted_eps": 7.6,
+      "source_page": "DRHP p. 196"
+    },
+    {
+      "fiscal_year": "FY24",
+      "revenue": 1000.0,
+      "ebitda": 180.0,
+      "ebit": 150.0,
+      "pat": 100.0,
+      "total_debt": 150.0,
+      "equity": 500.0,
+      "tangible_net_worth": 480.0,
+      "cash_and_equivalents": 80.0,
+      "total_assets": 900.0,
+      "current_liabilities": 200.0,
+      "gross_interest_expense": 15.0,
+      "ocf": 120.0,
+      "capex": 50.0,
+      "accounts_receivable": 110.0,
+      "market_cap": null,
+      "share_price": null,
+      "diluted_eps": 10.0,
+      "source_page": "DRHP p. 199"
+    },
+    {
+      "fiscal_year": "FY25",
+      "revenue": 1200.0,
+      "ebitda": 228.0,
+      "ebit": 190.0,
+      "pat": 130.0,
+      "total_debt": 120.0,
+      "equity": 600.0,
+      "tangible_net_worth": 580.0,
+      "cash_and_equivalents": 110.0,
+      "total_assets": 1020.0,
+      "current_liabilities": 220.0,
+      "gross_interest_expense": 14.0,
+      "ocf": 150.0,
+      "capex": 60.0,
+      "accounts_receivable": 130.0,
+      "market_cap": null,
+      "share_price": null,
+      "diluted_eps": 13.0,
+      "source_page": "DRHP p. 201"
+    },
+    {
+      "fiscal_year": "FY26",
+      "revenue": 1440.0,
+      "ebitda": 288.0,
+      "ebit": 240.0,
+      "pat": 169.0,
+      "total_debt": 100.0,
+      "equity": 700.0,
+      "tangible_net_worth": 680.0,
+      "cash_and_equivalents": 140.0,
+      "total_assets": 1150.0,
+      "current_liabilities": 250.0,
+      "gross_interest_expense": 12.0,
+      "ocf": 200.0,
+      "capex": 70.0,
+      "accounts_receivable": 150.0,
+      "market_cap": 2600.0,
+      "share_price": 260.0,
+      "diluted_eps": 16.9,
+      "source_page": "DRHP p. 204"
+    }
+  ],
+  "computed_kpis": [
+    {
+      "kpi_key": "pe_ratio",
+      "fiscal_year": "FY26",
+      "value": 15.38,
+      "benchmark_status": "Healthy",
+      "formula_with_values": "260.00 / 16.90 = 15.38x",
+      "sector_note": null,
+      "status_note": null,
+      "source_page": "DRHP p. 204"
+    },
+    {
+      "kpi_key": "pb_ratio",
+      "fiscal_year": "FY26",
+      "value": 3.82,
+      "benchmark_status": "Watch",
+      "formula_with_values": "2,600.00 / 680.00 = 3.82x",
+      "sector_note": null,
+      "status_note": null,
+      "source_page": "DRHP p. 204"
+    },
+    {
+      "kpi_key": "ev_ebitda",
+      "fiscal_year": "FY26",
+      "value": 8.89,
+      "benchmark_status": "Healthy",
+      "formula_with_values": "(2,600.00 + 100.00 - 140.00) / 288.00 = 8.89x",
+      "sector_note": null,
+      "status_note": null,
+      "source_page": "DRHP p. 204"
+    },
+    {
+      "kpi_key": "ebitda_margin",
+      "fiscal_year": "FY26",
+      "value": 20.0,
+      "benchmark_status": "Healthy",
+      "formula_with_values": "(288.00 / 1,440.00) * 100 = 20.00%",
+      "sector_note": null,
+      "status_note": null,
+      "source_page": "DRHP p. 204"
+    },
+    {
+      "kpi_key": "pat_margin",
+      "fiscal_year": "FY26",
+      "value": 11.74,
+      "benchmark_status": "Healthy",
+      "formula_with_values": "(169.00 / 1,440.00) * 100 = 11.74%",
+      "sector_note": null,
+      "status_note": null,
+      "source_page": "DRHP p. 204"
+    },
+    {
+      "kpi_key": "roe",
+      "fiscal_year": "FY26",
+      "value": 26.0,
+      "benchmark_status": "Healthy",
+      "formula_with_values": "(169.00 / ((600.00 + 700.00) / 2)) * 100 = 26.00%",
+      "sector_note": null,
+      "status_note": null,
+      "source_page": "DRHP p. 204"
+    },
+    {
+      "kpi_key": "roce",
+      "fiscal_year": "FY26",
+      "value": 26.67,
+      "benchmark_status": "Healthy",
+      "formula_with_values": "(240.00 / (1,150.00 - 250.00)) * 100 = 26.67%",
+      "sector_note": null,
+      "status_note": null,
+      "source_page": "DRHP p. 204"
+    },
+    {
+      "kpi_key": "rev_cagr_3y",
+      "fiscal_year": "FY23-FY26",
+      "value": 19.68,
+      "benchmark_status": "Healthy",
+      "formula_with_values": "((1,440.00 / 840.00) ** (1/3) - 1) * 100 = 19.68%",
+      "sector_note": null,
+      "status_note": null,
+      "source_page": "DRHP p. 196; DRHP p. 204"
+    },
+    {
+      "kpi_key": "pat_cagr_3y",
+      "fiscal_year": "FY23-FY26",
+      "value": 30.52,
+      "benchmark_status": "Healthy",
+      "formula_with_values": "((169.00 / 76.00) ** (1/3) - 1) * 100 = 30.52%",
+      "sector_note": null,
+      "status_note": null,
+      "source_page": "DRHP p. 196; DRHP p. 204"
+    },
+    {
+      "kpi_key": "debt_to_equity",
+      "fiscal_year": "FY26",
+      "value": 0.14,
+      "benchmark_status": "Healthy",
+      "formula_with_values": "100.00 / 700.00 = 0.14x",
+      "sector_note": null,
+      "status_note": null,
+      "source_page": "DRHP p. 204"
+    },
+    {
+      "kpi_key": "interest_coverage",
+      "fiscal_year": "FY26",
+      "value": 20.0,
+      "benchmark_status": "Healthy",
+      "formula_with_values": "240.00 / 12.00 = 20.00x",
+      "sector_note": null,
+      "status_note": null,
+      "source_page": "DRHP p. 204"
+    },
+    {
+      "kpi_key": "ocf_to_pat",
+      "fiscal_year": "FY26",
+      "value": 1.18,
+      "benchmark_status": "Healthy",
+      "formula_with_values": "200.00 / 169.00 = 1.18x",
+      "sector_note": null,
+      "status_note": null,
+      "source_page": "DRHP p. 204"
+    },
+    {
+      "kpi_key": "fcf",
+      "fiscal_year": "FY26",
+      "value": 130.0,
+      "benchmark_status": "Healthy",
+      "formula_with_values": "200.00 - 70.00 = 130.00",
+      "sector_note": null,
+      "status_note": null,
+      "source_page": "DRHP p. 204"
+    },
+    {
+      "kpi_key": "dso",
+      "fiscal_year": "FY26",
+      "value": 35.49,
+      "benchmark_status": "Healthy",
+      "formula_with_values": "(((130.00 + 150.00) / 2) / 1,440.00) * 365 = 35.49 days",
+      "sector_note": null,
+      "status_note": null,
+      "source_page": "DRHP p. 204"
+    }
+  ],
+  "top_risk_factors": [
+    {
+      "title": "Customer Concentration",
+      "detail": "The top five automotive and industrial customers accounted for 61.4% of restated revenue in FY26; any reduction in order volumes could affect revenue stability.",
+      "source_page": "DRHP p. 34"
+    },
+    {
+      "title": "Raw Material Price Volatility",
+      "detail": "Specialty steel and alloy inputs represented 54.2% of total expenses in FY26, with limited long-term fixed-price supplier contracts.",
+      "source_page": "DRHP p. 39"
+    },
+    {
+      "title": "Working Capital & Capacity Ramp Risk",
+      "detail": "Delays in commissioning the proposed Pune machining unit could postpone planned capacity additions and extend payback timelines.",
+      "source_page": "DRHP p. 45"
+    }
+  ],
+  "objects_of_the_issue": [
+    {
+      "title": "Capital Expenditure for New Facility",
+      "detail": "Funding machinery and civil works for the new precision machining plant in Pune (₹185.00 Cr from fresh issue proceeds).",
+      "source_page": "DRHP p. 102"
+    },
+    {
+      "title": "Debt Repayment / Prepayment",
+      "detail": "Partial prepayment of outstanding term loan facilities availed by the company (₹65.00 Cr).",
+      "source_page": "DRHP p. 105"
+    },
+    {
+      "title": "General Corporate Purposes",
+      "detail": "Working capital and general corporate requirements capped at applicable SEBI ICDR limits.",
+      "source_page": "DRHP p. 107"
+    }
+  ],
+  "compliance_verified": true,
+  "compliance_notes": [
+    "Mock sample passed deterministic prohibited-terms check (0 hits)."
+  ],
+  "disclaimer": "For educational and informational purposes only. Compiled strictly from publicly accessible SEBI, DRHP, RHP, and stock exchange filings. This platform does not offer investment advice, research reports, or securities recommendations. The creator is not a SEBI-registered Research Analyst (RA) or Investment Adviser (IA)."
+}

@@ -1,0 +1,18 @@
+# Core deterministic KPI engine & validation
+pydantic>=1.10.4,<3.0
+typing-extensions>=4.0
+
+# PDF ingestion & parsing
+pdfplumber>=0.10.0
+pypdf>=3.17.0
+
+# Multi-agent orchestration & Gemini Flash LLM
+crewai>=0.28.0
+litellm>=1.35.0
+python-dotenv>=1.0.0
+
+# Database client (for subsequent Supabase persistence step)
+supabase>=2.0.0
+
+# Testing
+pytest>=7.1.1
