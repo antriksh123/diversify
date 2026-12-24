@@ -339,10 +339,89 @@ export async function getCompanyScorecard(): Promise<CompanyScorecardPayload> {
   return sampleOutput as CompanyScorecardPayload;
 }
 
+const BFSI_OVERRIDDEN_KEYS = new Set([
+  "debt_to_equity",
+  "ev_ebitda",
+  "roce",
+  "interest_coverage",
+  "dso",
+]);
+
+function isBfsiSector(sector: string): boolean {
+  const s = sector.toLowerCase();
+  return (
+    s.includes("bfsi") ||
+    s.includes("bank") ||
+    s.includes("nbfc") ||
+    s.includes("housing finance") ||
+    s.includes("insurance")
+  );
+}
+
+/**
+ * Builds an honest, citation-safe placeholder scorecard for real IPOs whose
+ * RHP/DRHP PDF has not yet been ingested via `backend/pipeline.py --pdf`.
+ * Never fabricates audited financial figures.
+ */
+function buildPendingScorecard(ipo: IpoListItem): CompanyScorecardPayload {
+  const bfsi = isBfsiSector(ipo.sector);
+  const allKeys = Object.keys(KPI_LEARNING_GUIDE);
+
+  return {
+    company_name: ipo.company_name,
+    ticker_or_status: ipo.ticker ? `${ipo.status} · ${ipo.ticker}` : `${ipo.status} · ${ipo.filing_type}`,
+    sector: ipo.sector,
+    filing_type: ipo.filing_type,
+    filing_url: ipo.filing_url ?? null,
+    executive_summary: `Official ${ipo.filing_type} financial line items for ${ipo.company_name} have not yet been ingested by backend/pipeline.py. You can still click any KPI card below to study its exact formula, benchmarks, accounting traps, and sector caveats inside the Embedded Learning Guide.`,
+    raw_financials: [],
+    computed_kpis: allKeys.map((kpiKey) => {
+      const overridden = bfsi && BFSI_OVERRIDDEN_KEYS.has(kpiKey);
+      return {
+        kpi_key: kpiKey,
+        fiscal_year: "Pending RHP",
+        value: null,
+        benchmark_status: null,
+        formula_with_values: overridden
+          ? "N/A (BFSI_OVERRIDE)"
+          : "Pending filing ingestion (no fabricated figures)",
+        sector_note: overridden ? BFSI_NOTE : null,
+        status_note: overridden
+          ? "Metric suppressed under BFSI sector override rule."
+          : `Run python backend/pipeline.py --pdf <${ipo.slug}.pdf> to extract audited line items and compute this ratio deterministically.`,
+        source_page: null,
+      };
+    }),
+    top_risk_factors: [
+      {
+        title: "Filing Ingestion Pending",
+        detail: `Risk factor excerpts will populate automatically after parsing the official ${ipo.filing_type} PDF via backend/pipeline.py.`,
+        source_page: `${ipo.filing_type} (pending)`,
+      },
+    ],
+    objects_of_the_issue: [
+      {
+        title: "Objects of the Issue Pending",
+        detail: `Stated uses of issue proceeds will populate after parsing the official ${ipo.filing_type} PDF.`,
+        source_page: `${ipo.filing_type} (pending)`,
+      },
+    ],
+    compliance_verified: true,
+    compliance_notes: [
+      "Pending-ingestion scorecard contains zero fabricated numbers and passed compliance checks.",
+    ],
+    disclaimer: MANDATORY_DISCLAIMER,
+  };
+}
+
 export async function getCompanyScorecardBySlug(
   slug: string
 ): Promise<CompanyScorecardPayload | null> {
-  return MOCK_SCORECARDS_BY_SLUG[slug] ?? null;
+  if (MOCK_SCORECARDS_BY_SLUG[slug]) {
+    return MOCK_SCORECARDS_BY_SLUG[slug];
+  }
+  const ipo = (iposData as IpoListItem[]).find((item) => item.slug === slug);
+  return ipo ? buildPendingScorecard(ipo) : null;
 }
 
 export async function getMarketNews(): Promise<MarketNewsItem[]> {

@@ -26,11 +26,17 @@ jobs:
       - name: Install lightweight sync dependencies
         run: pip install --no-cache-dir requests python-dotenv pydantic typing-extensions
 
+      - name: Fetch Indian mainboard IPO metadata & subscriptions
+        env:
+          INDIAN_API_KEY: ${{ secrets.INDIAN_API_KEY }}
+          IPO_FEED_URL: ${{ secrets.IPO_FEED_URL }}
+        run: python backend/data_sync/fetch_ipos.py
+
       - name: Fetch listed IPO market prices
         env:
           TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
           INDIAN_API_KEY: ${{ secrets.INDIAN_API_KEY }}
-        run: python backend/data_sync/fetch_market_data.py
+        run: python backend/data_sync/fetch_market_data.py --max-tickers 40 --delay-sec 8
 
       - name: Fetch & summarize Indian market news
         env:
@@ -46,6 +52,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore(data): sync market prices and compliant news"
+            git commit -m "chore(data): sync IPOs, market prices, and compliant news"
             git push
           fi

@@ -16,6 +16,7 @@ import argparse
 import json
 import os
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
@@ -145,6 +146,8 @@ def fetch_ticker_price(
 def sync_market_data(
     ipos_path: Path = DEFAULT_IPOS_PATH,
     dry_run: bool = False,
+    max_tickers: int = 40,
+    delay_sec: float = 0.0,
 ) -> int:
     _load_dotenv_if_available()
 
@@ -169,9 +172,25 @@ def sync_market_data(
     now_iso = datetime.now(timezone.utc).isoformat(timespec="seconds")
     updated_count = 0
 
-    for ipo in ipos:
-        if str(ipo.get("status", "")).lower() != "listed":
-            continue
+    # Prioritize the most recently listed IPOs so free-tier API quotas are never exceeded
+    listed_indices = [
+        idx for idx, ipo in enumerate(ipos) if str(ipo.get("status", "")).lower() == "listed"
+    ]
+    listed_indices.sort(
+        key=lambda i: str(ipos[i].get("listing_date") or ""),
+        reverse=True,
+    )
+    target_indices = listed_indices[: max(0, max_tickers)]
+    if len(listed_indices) > len(target_indices):
+        print(
+            f"[QUOTA GUARD] Limiting live price sync to {len(target_indices)} most recently "
+            f"listed IPO(s) out of {len(listed_indices)} total."
+        )
+
+    for call_num, idx in enumerate(target_indices):
+        ipo = ipos[idx]
+        if call_num > 0 and delay_sec > 0:
+            time.sleep(delay_sec)
 
         try:
             price, provider = fetch_ticker_price(
@@ -230,12 +249,29 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         help="Path to ipos.json file (default: web/data/ipos.json).",
     )
     parser.add_argument(
+        "--max-tickers",
+        type=int,
+        default=40,
+        help="Max most-recently-listed IPOs to poll per run (free-tier quota guard).",
+    )
+    parser.add_argument(
+        "--delay-sec",
+        type=float,
+        default=0.0,
+        help="Optional pause between API requests (e.g., 8.0 for Twelve Data 8 req/min free tier).",
+    )
+    parser.add_argument(
         "--dry-run",
         action="store_true",
         help="Fetch prices without overwriting ipos.json.",
     )
     args = parser.parse_args(argv)
-    return sync_market_data(ipos_path=Path(args.ipos_path), dry_run=args.dry_run)
+    return sync_market_data(
+        ipos_path=Path(args.ipos_path),
+        dry_run=args.dry_run,
+        max_tickers=args.max_tickers,
+        delay_sec=args.delay_sec,
+    )
 
 
 if __name__ == "__main__":

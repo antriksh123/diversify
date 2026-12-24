@@ -19,16 +19,21 @@ export interface IpoSubscriptionMultiples {
 export interface IpoListItem {
   slug: string;
   company_name: string;
+  ticker?: string | null;
   sector: string;
   filing_type: string;
   status: IpoLifecycleStatus;
   issue_price_label: string;
   issue_price: number | null;
+  current_price?: number | null;
+  price_source?: string | null;
+  price_updated_at?: string | null;
   lot_size: number | null;
   issue_size_cr: number;
-  open_date: string;
-  close_date: string;
+  open_date: string | null;
+  close_date: string | null;
   listing_date: string | null;
+  filing_url?: string | null;
   subscription: IpoSubscriptionMultiples;
   note: string;
 }

@@ -1,0 +1,2 @@
+company_name,ticker,sector,filing_type,status,priceBand,issue_price,lotSize,issueSize,openDate,closeDate,listingDate,qib,nii,retail,total,filing_url,note
+Example Company Ltd,EXAMPLE:NSE,Manufacturing,RHP,Listed,₹100 – ₹105,105,142,500.0,2025-01-10,2025-01-14,2025-01-17,12.4,4.8,2.9,5.6,,Replace with exported NSE/BSE/Chittorgarh rows.
