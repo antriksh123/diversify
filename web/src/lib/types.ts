@@ -1,11 +1,63 @@
 export type BenchmarkStatus = "Healthy" | "Watch" | "Red Flag" | null;
 
+export type IpoLifecycleStatus = "Upcoming" | "Open" | "Listed";
+
 export type KpiCategory =
   | "Valuation"
   | "Profitability"
   | "Growth"
   | "Leverage & Solvency"
   | "Cash Flow & Efficiency";
+
+export interface IpoSubscriptionMultiples {
+  qib: number | null;
+  nii: number | null;
+  retail: number | null;
+  total: number | null;
+}
+
+export interface IpoListItem {
+  slug: string;
+  company_name: string;
+  sector: string;
+  filing_type: string;
+  status: IpoLifecycleStatus;
+  issue_price_label: string;
+  issue_price: number | null;
+  lot_size: number | null;
+  issue_size_cr: number;
+  open_date: string;
+  close_date: string;
+  listing_date: string | null;
+  subscription: IpoSubscriptionMultiples;
+  note: string;
+}
+
+export interface MarketNewsItem {
+  id: string;
+  headline?: string;
+  title?: string;
+  category?: string;
+  summary?: string[];
+  simplified_bullets?: string[];
+  impacted_entities?: string[];
+  impacted_stocks?: string[];
+  source_name: string;
+  source_url: string;
+  published_at: string;
+}
+
+export interface PortfolioHolding {
+  id: string;
+  company_name: string;
+  slug: string | null;
+  allotment_date: string;
+  issue_price: number;
+  quantity: number;
+  lots: number;
+  listing_price: number;
+  current_price: number;
+}
 
 export interface CitedDisclosure {
   title: string;

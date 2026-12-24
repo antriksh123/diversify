@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   CompanyScorecardPayload,
@@ -43,10 +44,19 @@ export default function ScorecardClient({
   const selectedGuide = selectedKey ? guideMap[selectedKey] ?? null : null;
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div className="bg-slate-50 text-slate-900">
       {/* Top Bar */}
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
+          <div className="mb-3">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-800"
+            >
+              <span aria-hidden="true">←</span>
+              Back to IPO List
+            </Link>
+          </div>
           <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
             <div>
               <div className="flex flex-wrap items-center gap-2 text-xs font-medium">
@@ -322,9 +332,6 @@ export default function ScorecardClient({
           </div>
         </section>
       </main>
-
-      {/* Persistent Mandatory Footer Disclaimer */}
-      <DisclaimerBanner variant="footer" />
 
       {/* Slide-over Embedded KPI Learning Guide Drawer */}
       <KpiLearningDrawer

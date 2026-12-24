@@ -1,0 +1,86 @@
+[
+  {
+    "slug": "aether-precision-components",
+    "company_name": "Aether Precision Components Ltd",
+    "sector": "Specialty Manufacturing",
+    "filing_type": "DRHP",
+    "status": "Listed",
+    "issue_price_label": "₹247 – ₹260",
+    "issue_price": 260,
+    "lot_size": 57,
+    "issue_size_cr": 412.0,
+    "open_date": "2026-11-18",
+    "close_date": "2026-11-20",
+    "listing_date": "2026-11-25",
+    "subscription": {
+      "qib": 48.2,
+      "nii": 29.6,
+      "retail": 14.8,
+      "total": 28.9
+    },
+    "note": "Mock sample dataset linked to full 14-KPI deterministic scorecard."
+  },
+  {
+    "slug": "kaveri-grid-solutions",
+    "company_name": "Kaveri Grid Solutions Ltd",
+    "sector": "Infra / Power / Auto",
+    "filing_type": "RHP",
+    "status": "Open",
+    "issue_price_label": "₹385 – ₹405",
+    "issue_price": 405,
+    "lot_size": 37,
+    "issue_size_cr": 680.0,
+    "open_date": "2026-12-23",
+    "close_date": "2026-12-26",
+    "listing_date": "2026-12-31",
+    "subscription": {
+      "qib": 4.1,
+      "nii": 6.8,
+      "retail": 5.3,
+      "total": 5.1
+    },
+    "note": "Mock sample — power transmission equipment and switchgear manufacturer."
+  },
+  {
+    "slug": "sahayog-medtech-diagnostics",
+    "company_name": "Sahayog MedTech Diagnostics Ltd",
+    "sector": "Healthcare Diagnostics",
+    "filing_type": "DRHP",
+    "status": "Upcoming",
+    "issue_price_label": "Price Band TBA",
+    "issue_price": null,
+    "lot_size": null,
+    "issue_size_cr": 525.0,
+    "open_date": "2027-01-06",
+    "close_date": "2027-01-08",
+    "listing_date": null,
+    "subscription": {
+      "qib": null,
+      "nii": null,
+      "retail": null,
+      "total": null
+    },
+    "note": "Mock sample — DRHP filed; bidding window has not opened yet."
+  },
+  {
+    "slug": "deccan-finserve-nbfc",
+    "company_name": "Deccan Finserve Capital Ltd",
+    "sector": "BFSI - NBFC",
+    "filing_type": "RHP",
+    "status": "Listed",
+    "issue_price_label": "₹170 – ₹180",
+    "issue_price": 180,
+    "lot_size": 83,
+    "issue_size_cr": 950.0,
+    "open_date": "2026-10-08",
+    "close_date": "2026-10-10",
+    "listing_date": "2026-10-15",
+    "subscription": {
+      "qib": 18.4,
+      "nii": 9.2,
+      "retail": 6.1,
+      "total": 10.9
+    },
+    "note": "Mock BFSI sample demonstrating BFSI_OVERRIDE on non-applicable ratios."
+  }
+]

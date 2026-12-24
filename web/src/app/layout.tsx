@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import TopNav from "@/components/TopNav";
+import DisclaimerBanner from "@/components/DisclaimerBanner";
 
 export const metadata: Metadata = {
-  title: "Stock & IPO KPI Scorecard | Educational Filing Breakdown",
+  title: "Diversify — IPO KPI Scorecards, Market News & Portfolio Tracker",
   description:
-    "Educational and informational KPI scorecard compiled from public SEBI, DRHP, RHP, and stock exchange filings.",
+    "Educational and informational Indian IPO KPI breakdowns, simplified market news, and allotment portfolio tracker compiled from public SEBI, DRHP, RHP, and stock exchange filings.",
 };
 
 export default function RootLayout({
@@ -14,7 +16,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="antialiased">{children}</body>
+      <body className="flex min-h-screen flex-col bg-slate-50 text-slate-900 antialiased">
+        <TopNav />
+        <div className="flex-1">{children}</div>
+        <DisclaimerBanner variant="footer" />
+      </body>
     </html>
   );
 }

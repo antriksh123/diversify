@@ -1,0 +1,51 @@
+name: Sync Market Data & News
+
+on:
+  schedule:
+    # Twice daily on weekdays (UTC):
+    #   04:00 UTC = 09:30 IST (market open)
+    #   11:00 UTC = 16:30 IST (after NSE/BSE close)
+    - cron: "0 4,11 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install lightweight sync dependencies
+        run: pip install --no-cache-dir requests python-dotenv pydantic typing-extensions
+
+      - name: Fetch listed IPO market prices
+        env:
+          TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
+          INDIAN_API_KEY: ${{ secrets.INDIAN_API_KEY }}
+        run: python backend/data_sync/fetch_market_data.py
+
+      - name: Fetch & summarize Indian market news
+        env:
+          CURRENTS_API_KEY: ${{ secrets.CURRENTS_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python backend/data_sync/fetch_news.py --max-items 8
+
+      - name: Commit updated JSON data if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/data/ipos.json web/data/news.json
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore(data): sync market prices and compliant news"
+            git push
+          fi

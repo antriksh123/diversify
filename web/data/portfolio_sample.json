@@ -1,0 +1,35 @@
+[
+  {
+    "id": "holding-1",
+    "company_name": "Aether Precision Components Ltd",
+    "slug": "aether-precision-components",
+    "allotment_date": "2026-11-23",
+    "issue_price": 260,
+    "quantity": 57,
+    "lots": 1,
+    "listing_price": 292,
+    "current_price": 308
+  },
+  {
+    "id": "holding-2",
+    "company_name": "Deccan Finserve Capital Ltd",
+    "slug": "deccan-finserve-nbfc",
+    "allotment_date": "2026-10-13",
+    "issue_price": 180,
+    "quantity": 166,
+    "lots": 2,
+    "listing_price": 174,
+    "current_price": 191
+  },
+  {
+    "id": "holding-3",
+    "company_name": "Vindhya Logistics Systems Ltd",
+    "slug": null,
+    "allotment_date": "2026-06-18",
+    "issue_price": 315,
+    "quantity": 47,
+    "lots": 1,
+    "listing_price": 348,
+    "current_price": 336
+  }
+]

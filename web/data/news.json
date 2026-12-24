@@ -1,0 +1,72 @@
+[
+  {
+    "id": "news-1",
+    "headline": "RBI retains repo rate while updating liquidity framework for domestic banks",
+    "category": "Macro & Policy",
+    "summary": [
+      "The Monetary Policy Committee kept the benchmark policy repo rate unchanged, maintaining a neutral stance.",
+      "Updated variable-rate repo operations aim to align short-term overnight rates closer to the policy corridor.",
+      "Funding-cost commentary noted steady deposit mobilization alongside moderating credit-deposit gaps across scheduled commercial banks."
+    ],
+    "impacted_entities": ["Private Banks", "PSU Banks", "NBFCs", "Rate-Sensitive Sectors"],
+    "source_name": "Reserve Bank of India",
+    "source_url": "https://www.rbi.org.in/",
+    "published_at": "2026-12-24T10:30:00+05:30"
+  },
+  {
+    "id": "news-2",
+    "headline": "SEBI streamlines DRHP financial restatement disclosures for mainboard IPOs",
+    "category": "Regulation",
+    "summary": [
+      "Revised filing templates require clearer reconciliation between restated EBITDA and audited operating cash flow.",
+      "Issuers must separately flag non-operating other income and capitalized interest inside CWIP schedules.",
+      "The rule aims to reduce comparability gaps across companies in the same Basis for Issue Price peer table."
+    ],
+    "impacted_entities": ["IPO Issuers", "Capital Markets", "Asset Managers"],
+    "source_name": "SEBI",
+    "source_url": "https://www.sebi.gov.in/",
+    "published_at": "2026-12-23T18:15:00+05:30"
+  },
+  {
+    "id": "news-3",
+    "headline": "India power transmission tenders cross record FY27 pipeline milestone",
+    "category": "Infrastructure & Energy",
+    "summary": [
+      "Inter-state transmission bids awarded in the quarter rose sharply year-on-year, led by renewable evacuation corridors.",
+      "Equipment suppliers cited multi-year order backlogs for high-voltage transformers, GIS substations, and conductors.",
+      "Execution timelines remain linked to right-of-way clearances and copper/CRGO steel input cost movements."
+    ],
+    "impacted_entities": ["Power Transmission", "Electrical Equipment", "EPC Contractors"],
+    "source_name": "Press Information Bureau",
+    "source_url": "https://pib.gov.in/",
+    "published_at": "2026-12-23T14:00:00+05:30"
+  },
+  {
+    "id": "news-4",
+    "headline": "Specialty steel and alloy prices ease 4% QoQ on softer global input costs",
+    "category": "Commodities",
+    "summary": [
+      "Domestic benchmark prices for alloy steel declined sequentially following lower coking coal and iron ore realizations.",
+      "Lower raw material input indices reduce cost-of-goods pressure for precision engineering and auto-component makers.",
+      "Companies using quarterly pass-through pricing may see revenue per unit adjust alongside lower input costs."
+    ],
+    "impacted_entities": ["Auto Components", "Specialty Manufacturing", "Steel"],
+    "source_name": "NSE India",
+    "source_url": "https://www.nseindia.com/",
+    "published_at": "2026-12-22T16:45:00+05:30"
+  },
+  {
+    "id": "news-5",
+    "headline": "Diagnostic chains report higher wellness test volume share in tier-2 cities",
+    "category": "Healthcare",
+    "summary": [
+      "Regional diagnostic networks disclosed rising contribution from preventive health packages compared with acute pathology tests.",
+      "Operating leverage depends on lab utilization rates and stable reagent procurement costs.",
+      "Competitive pricing from hospital-backed networks continues to cap average realization per patient."
+    ],
+    "impacted_entities": ["Healthcare Diagnostics", "Hospitals", "Pharma Services"],
+    "source_name": "BSE India",
+    "source_url": "https://www.bseindia.com/",
+    "published_at": "2026-12-21T11:20:00+05:30"
+  }
+]
