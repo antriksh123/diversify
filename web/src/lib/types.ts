@@ -2,6 +2,10 @@ export type BenchmarkStatus = "Healthy" | "Watch" | "Red Flag" | null;
 
 export type IpoLifecycleStatus = "Upcoming" | "Open" | "Listed";
 
+export type IpoSegment = "mainboard" | "sme";
+
+export type IpoLifecycleTab = "upcoming" | "live" | "allotted";
+
 export type KpiCategory =
   | "Valuation"
   | "Profitability"
@@ -12,6 +16,8 @@ export type KpiCategory =
 export interface IpoSubscriptionMultiples {
   qib: number | null;
   nii: number | null;
+  snii?: number | null;
+  bnii?: number | null;
   retail: number | null;
   total: number | null;
 }
@@ -21,18 +27,25 @@ export interface IpoListItem {
   company_name: string;
   ticker?: string | null;
   sector: string;
+  segment?: IpoSegment;
   filing_type: string;
   status: IpoLifecycleStatus;
   issue_price_label: string;
   issue_price: number | null;
+  listing_price?: number | null;
   current_price?: number | null;
   price_source?: string | null;
   price_updated_at?: string | null;
   lot_size: number | null;
   issue_size_cr: number;
+  fresh_issue_cr?: number | null;
+  ofs_cr?: number | null;
   open_date: string | null;
   close_date: string | null;
+  allotment_date?: string | null;
   listing_date: string | null;
+  anchor_unlock_30d?: string | null;
+  anchor_unlock_90d?: string | null;
   filing_url?: string | null;
   subscription: IpoSubscriptionMultiples;
   note: string;
@@ -40,9 +53,11 @@ export interface IpoListItem {
 
 export interface MarketNewsItem {
   id: string;
+  ipo_slug?: string | null;
   headline?: string;
   title?: string;
   category?: string;
+  company_tag?: string;
   summary?: string[];
   simplified_bullets?: string[];
   impacted_entities?: string[];
@@ -67,6 +82,19 @@ export interface PortfolioHolding {
 export interface CitedDisclosure {
   title: string;
   detail: string;
+  source_page: string;
+  source_url?: string | null;
+}
+
+export interface PeerComparisonRow {
+  company_name: string;
+  ticker?: string | null;
+  is_issuer?: boolean;
+  pe_ratio: number | null;
+  pb_ratio: number | null;
+  roe_pct: number | null;
+  ebitda_margin_pct: number | null;
+  revenue_cr: number | null;
   source_page: string;
 }
 
@@ -121,13 +149,24 @@ export interface CompanyScorecardPayload {
   company_name: string;
   ticker_or_status: string;
   sector: string;
+  segment?: IpoSegment;
   filing_type: string;
   filing_url: string | null;
   executive_summary: string;
+  issue_size_cr?: number | null;
+  fresh_issue_cr?: number | null;
+  ofs_cr?: number | null;
+  price_band_label?: string | null;
+  lot_size?: number | null;
+  industry_pe?: number | null;
+  promoter_holding_pre?: number | null;
+  promoter_holding_post?: number | null;
+  promoter_citation?: string | null;
   raw_financials: RawFinancialYear[];
   computed_kpis: ComputedKPI[];
   top_risk_factors: CitedDisclosure[];
   objects_of_the_issue: CitedDisclosure[];
+  peers?: PeerComparisonRow[];
   compliance_verified: boolean;
   compliance_notes: string[];
   disclaimer: string;

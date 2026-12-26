@@ -15,7 +15,6 @@ interface IpoDetailPageProps {
 
 export async function generateStaticParams() {
   const ipos = await getIpoList();
-  // Cap pre-rendered static pages so Vercel builds stay fast even with 200+ IPOs
   return ipos.slice(0, 30).map((ipo) => ({ slug: ipo.slug }));
 }
 
@@ -29,5 +28,5 @@ export default async function IpoDetailPage({ params }: IpoDetailPageProps) {
     notFound();
   }
 
-  return <ScorecardClient data={data} guideMap={guideMap} />;
+  return <ScorecardClient data={data} guideMap={guideMap} slug={params.slug} />;
 }
