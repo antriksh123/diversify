@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Construction, X } from "lucide-react";
+import { X } from "lucide-react";
 
 const SESSION_KEY = "diversify_launching_soon_dismissed_v1";
 
@@ -67,9 +67,12 @@ export default function LaunchingSoonModal() {
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
 
-        <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full border border-amber-200 bg-amber-50 text-amber-700">
-          <Construction className="h-6 w-6" aria-hidden="true" />
-        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/logo-full.png"
+          alt="Diversify"
+          className="mx-auto h-20 w-20 object-contain"
+        />
 
         <h2
           id="launching-soon-title"

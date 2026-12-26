@@ -38,10 +38,15 @@ export default function TopNav() {
           href="/"
           className="flex min-h-[44px] shrink-0 items-center gap-2 text-sm font-bold tracking-tight text-ink"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-xs font-bold text-white">
-            D
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo.png"
+            alt="Diversify logo"
+            className="h-8 w-8 rounded-md object-contain"
+          />
+          <span className="text-base font-bold tracking-tight text-ink">
+            Diversify
           </span>
-          <span>Diversify</span>
           <span className="hidden rounded border border-hairline bg-neutral-badge-bg px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-neutral-badge sm:inline">
             V1
           </span>
