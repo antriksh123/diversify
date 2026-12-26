@@ -1,72 +1,145 @@
 [
   {
-    "id": "news-1",
-    "headline": "RBI retains repo rate while updating liquidity framework for domestic banks",
-    "category": "Macro & Policy",
-    "summary": [
-      "The Monetary Policy Committee kept the benchmark policy repo rate unchanged, maintaining a neutral stance.",
-      "Updated variable-rate repo operations aim to align short-term overnight rates closer to the policy corridor.",
-      "Funding-cost commentary noted steady deposit mobilization alongside moderating credit-deposit gaps across scheduled commercial banks."
+    "id": "news-274b81298f",
+    "title": "Sensex Declines Over 450 Points and Nifty Falls Below 25,400 Amid Broad-Based Selling",
+    "simplified_bullets": [
+      "Domestic equity benchmarks experienced downward movement, with the Sensex falling over 450 points and the Nifty dropping below the 25,400 mark.",
+      "Selling pressure was observed across multiple heavy-weight sectors including FMCG, automobile, information technology, and telecom.",
+      "The market decline occurred despite positive signals from broader global financial markets."
     ],
-    "impacted_entities": ["Private Banks", "PSU Banks", "NBFCs", "Rate-Sensitive Sectors"],
-    "source_name": "Reserve Bank of India",
-    "source_url": "https://www.rbi.org.in/",
-    "published_at": "2026-12-24T10:30:00+05:30"
+    "impacted_stocks": [
+      "Sensex",
+      "Nifty",
+      "FMCG Sector",
+      "Auto Sector",
+      "IT Sector"
+    ],
+    "category": "Markets",
+    "source_name": "news18.com",
+    "source_url": "https://www.news18.com/business/markets/stock-market-today-sensex-falls-180-points-nifty-opens-below-25450-fmcg-auto-stocks-drag-10481090.html",
+    "published_at": "2026-12-24 04:35:17 +0000"
   },
   {
-    "id": "news-2",
-    "headline": "SEBI streamlines DRHP financial restatement disclosures for mainboard IPOs",
+    "id": "news-2b3c988185",
+    "title": "Indian Stock Indices Open Lower with Sensex Flat and Nifty Below 25,500",
+    "simplified_bullets": [
+      "The 50-stock Nifty index began trading 0.19% lower at 25,477.70.",
+      "The Sensex 30 opened virtually unchanged at 82,954.17.",
+      "Bharti Airtel and Hindustan Unilever (HUL) recorded the largest initial declines."
+    ],
+    "impacted_stocks": [
+      "Bharti Airtel",
+      "HUL",
+      "Sensex",
+      "Nifty"
+    ],
+    "category": "Markets",
+    "source_name": "ndtvprofit.com",
+    "source_url": "https://www.ndtvprofit.com/markets/stock-market-today-live-sensex-opens-flat-nifty-slips-below-25-500-12506738",
+    "published_at": "2026-12-24 04:15:32 +0000"
+  },
+  {
+    "id": "news-911043ef50",
+    "title": "Indian Stock Indices Projected to Open Lower Ahead of Holiday Weekend",
+    "simplified_bullets": [
+      "Benchmark indices Sensex and Nifty 50 indicate a lower opening for the trading session on December 24, 2026.",
+      "Market activity is expected to be subdued ahead of the upcoming holiday weekend."
+    ],
+    "impacted_stocks": [
+      "Nifty 50",
+      "Sensex",
+      "BSE",
+      "NSE"
+    ],
+    "category": "Markets",
+    "source_name": "thehindubusinessline.com",
+    "source_url": "https://www.thehindubusinessline.com/markets/sensex-nifty50-today-stock-market-live-updates-24th-december-2026/article71849509.ece",
+    "published_at": "2026-12-24 02:17:31 +0000"
+  },
+  {
+    "id": "news-d792de9982",
+    "title": "Key Factors Influencing Domestic Stock Markets on December 24",
+    "simplified_bullets": [
+      "Gift Nifty traded lower by 0.2% at 25,472 during early morning hours, signaling a muted start for the Nifty 50 index.",
+      "Market participants are monitoring multiple indicators including foreign portfolio investor inflows and gold rate movements."
+    ],
+    "impacted_stocks": [
+      "Nifty 50",
+      "Sensex"
+    ],
+    "category": "Markets",
+    "source_name": "ndtvprofit.com",
+    "source_url": "https://www.ndtvprofit.com/markets/stock-market-today-gift-nifty-fpi-inflows-to-gold-rates-five-key-factors-that-may-drive-sensex-nifty-50-on-christmas-eve-dec-24-12506522",
+    "published_at": "2026-12-24 02:08:27 +0000"
+  },
+  {
+    "id": "news-d1097c182c",
+    "title": "Indian Stock Market Opens Lower Following GIFT Nifty Cues While Asian Markets Advance",
+    "simplified_bullets": [
+      "GIFT Nifty trends indicated a lower opening for the Nifty50 index.",
+      "Broader Asian markets recorded gains following the extension of the US-China trade truce."
+    ],
+    "impacted_stocks": [
+      "Sensex",
+      "Nifty50"
+    ],
+    "category": "Markets",
+    "source_name": "business-standard.com",
+    "source_url": "https://www.business-standard.com/markets/news/stock-market-live-december-24-nse-bse-sensex-today-nifty50-gift-nifty-carlsberg-india-ipo-listing-today-126122400079_1.html",
+    "published_at": "2026-12-24 02:18:18 +0000"
+  },
+  {
+    "id": "news-8731298401",
+    "title": "Indian Stock Indices Decline Amid Broad Market Selling",
+    "simplified_bullets": [
+      "The BSE Sensex recorded a decline of over 760 points during the trading session.",
+      "The Nifty index fell below the 25,300 threshold.",
+      "Selling pressure was observed across both frontline and broader market indices."
+    ],
+    "impacted_stocks": [
+      "Sensex",
+      "Nifty",
+      "Broader Markets"
+    ],
+    "category": "Markets",
+    "source_name": "news18.com",
+    "source_url": "https://www.news18.com/business/markets/market-update-investors-lose-rs-4-6-lakh-crore-as-sensex-falls-over-760-points-nifty-below-25300-ws-l-10481724.html",
+    "published_at": "2026-12-24 09:03:39 +0000"
+  },
+  {
+    "id": "news-22864cbdc2",
+    "title": "Benchmark Indices Decline Amid Losses in IT and FMCG Sectors",
+    "simplified_bullets": [
+      "Domestic equity benchmarks extended their downward trajectory during Thursday afternoon trading sessions.",
+      "Selling pressure was primarily concentrated in information technology and fast-moving consumer goods sectors.",
+      "The broader market movement brought the Nifty index closer to the 25,300 threshold."
+    ],
+    "impacted_stocks": [
+      "IT sector",
+      "FMCG sector",
+      "Sensex",
+      "Nifty"
+    ],
+    "category": "Markets",
+    "source_name": "thehindubusinessline.com",
+    "source_url": "https://www.thehindubusinessline.com/markets/sensex-slumps-over-600-points-as-it-fmcg-stocks-drag-nifty-near-25300/article71851997.ece",
+    "published_at": "2026-12-24 07:26:50 +0000"
+  },
+  {
+    "id": "news-804fe4638f",
+    "title": "SEBI Approves Regulatory Reforms for Foreign Portfolio Investors and SME IPOs",
+    "simplified_bullets": [
+      "Removed additional disclosure requirements for specific Foreign Portfolio Investors (FPIs).",
+      "Adjusted the minimum application size for Small and Medium Enterprise (SME) Initial Public Offerings to Rs 1 lakh.",
+      "Strengthened listing eligibility criteria and overall market oversight mechanisms."
+    ],
+    "impacted_stocks": [
+      "SME Sector",
+      "Foreign Portfolio Investors"
+    ],
     "category": "Regulation",
-    "summary": [
-      "Revised filing templates require clearer reconciliation between restated EBITDA and audited operating cash flow.",
-      "Issuers must separately flag non-operating other income and capitalized interest inside CWIP schedules.",
-      "The rule aims to reduce comparability gaps across companies in the same Basis for Issue Price peer table."
-    ],
-    "impacted_entities": ["IPO Issuers", "Capital Markets", "Asset Managers"],
-    "source_name": "SEBI",
-    "source_url": "https://www.sebi.gov.in/",
-    "published_at": "2026-12-23T18:15:00+05:30"
-  },
-  {
-    "id": "news-3",
-    "headline": "India power transmission tenders cross record FY27 pipeline milestone",
-    "category": "Infrastructure & Energy",
-    "summary": [
-      "Inter-state transmission bids awarded in the quarter rose sharply year-on-year, led by renewable evacuation corridors.",
-      "Equipment suppliers cited multi-year order backlogs for high-voltage transformers, GIS substations, and conductors.",
-      "Execution timelines remain linked to right-of-way clearances and copper/CRGO steel input cost movements."
-    ],
-    "impacted_entities": ["Power Transmission", "Electrical Equipment", "EPC Contractors"],
-    "source_name": "Press Information Bureau",
-    "source_url": "https://pib.gov.in/",
-    "published_at": "2026-12-23T14:00:00+05:30"
-  },
-  {
-    "id": "news-4",
-    "headline": "Specialty steel and alloy prices ease 4% QoQ on softer global input costs",
-    "category": "Commodities",
-    "summary": [
-      "Domestic benchmark prices for alloy steel declined sequentially following lower coking coal and iron ore realizations.",
-      "Lower raw material input indices reduce cost-of-goods pressure for precision engineering and auto-component makers.",
-      "Companies using quarterly pass-through pricing may see revenue per unit adjust alongside lower input costs."
-    ],
-    "impacted_entities": ["Auto Components", "Specialty Manufacturing", "Steel"],
-    "source_name": "NSE India",
-    "source_url": "https://www.nseindia.com/",
-    "published_at": "2026-12-22T16:45:00+05:30"
-  },
-  {
-    "id": "news-5",
-    "headline": "Diagnostic chains report higher wellness test volume share in tier-2 cities",
-    "category": "Healthcare",
-    "summary": [
-      "Regional diagnostic networks disclosed rising contribution from preventive health packages compared with acute pathology tests.",
-      "Operating leverage depends on lab utilization rates and stable reagent procurement costs.",
-      "Competitive pricing from hospital-backed networks continues to cap average realization per patient."
-    ],
-    "impacted_entities": ["Healthcare Diagnostics", "Hospitals", "Pharma Services"],
-    "source_name": "BSE India",
-    "source_url": "https://www.bseindia.com/",
-    "published_at": "2026-12-21T11:20:00+05:30"
+    "source_name": "economictimes.indiatimes.com",
+    "source_url": "https://economictimes.indiatimes.com/markets/stocks/sebis-big-rule-reset-fpi-relief-sme-ipo-overhaul-and-tighter-market-rules-explained/videoshow/137006526.cms",
+    "published_at": "2026-12-24 07:04:03 +0000"
   }
 ]

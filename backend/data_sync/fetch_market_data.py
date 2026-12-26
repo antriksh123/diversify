@@ -124,21 +124,21 @@ def fetch_ticker_price(
     indian_api_key: Optional[str],
     requests_mod: Any,
 ) -> Tuple[Optional[float], Optional[str]]:
-    """Resolve price using Twelve Data first, then Indian API fallback."""
+    """Resolve price using Indian API first (best NSE/BSE coverage), then Twelve Data fallback."""
     ticker = ipo.get("ticker") or ipo.get("symbol")
     lookup_key = str(ticker).strip() if ticker else str(ipo.get("company_name", "")).strip()
     if not lookup_key:
         return None, None
 
-    if twelve_data_key and ticker:
-        price = fetch_price_twelve_data(lookup_key, twelve_data_key, requests_mod)
-        if price is not None:
-            return price, "twelve_data"
-
     if indian_api_key:
         price = fetch_price_indian_api(lookup_key, indian_api_key, requests_mod)
         if price is not None:
             return price, "indian_api"
+
+    if twelve_data_key and ticker:
+        price = fetch_price_twelve_data(lookup_key, twelve_data_key, requests_mod)
+        if price is not None:
+            return price, "twelve_data"
 
     return None, None
 

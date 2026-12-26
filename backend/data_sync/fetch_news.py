@@ -37,7 +37,23 @@ from backend.pipeline import find_prohibited_terms  # noqa: E402
 
 DEFAULT_NEWS_PATH = _REPO_ROOT / "web" / "data" / "news.json"
 REQUEST_TIMEOUT_SEC = 15
-DEFAULT_GEMINI_MODEL = "gemini-2.0-flash"
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
+
+MARKET_KEYWORDS = (
+    "stock", "stocks", "share", "shares", "ipo", "sebi", "rbi", "nse", "bse",
+    "nifty", "sensex", "market", "markets", "economy", "economic", "gdp",
+    "inflation", "rupee", "bank", "banks", "nbfc", "interest rate", "repo",
+    "earnings", "revenue", "profit", "quarterly", "q1", "q2", "q3", "q4",
+    "dividend", "mutual fund", "bond", "bond yield", "fii", "dii", "equity",
+    "listing", "valuation", "capex", "merger", "acquisition", "finance",
+    "budget", "tax", "export", "import", "sector", "data centre", "data center",
+    "semiconductor", "manufacturing", "ev", "energy", "power", "infra",
+)
+
+
+def _is_market_relevant(article: Dict[str, Any]) -> bool:
+    haystack = f"{article.get('title') or ''} {article.get('description') or ''}".lower()
+    return any(re.search(r"\b" + re.escape(kw) + r"\b", haystack) for kw in MARKET_KEYWORDS)
 
 
 def _load_dotenv_if_available() -> None:
@@ -92,12 +108,13 @@ def fetch_currents_articles(
     requests_mod: Any,
     max_items: int = 10,
 ) -> List[Dict[str, Any]]:
-    """Fetch Indian business news from Currents API."""
-    url = "https://api.currentsapi.services/v1/latest-news"
+    """Fetch Indian business/market news from Currents API and filter for relevance."""
+    url = "https://api.currentsapi.services/v1/search"
     params = {
         "country": "IN",
         "category": "business",
         "language": "en",
+        "keywords": "stock market OR IPO OR SEBI OR RBI OR Nifty OR Sensex OR earnings",
         "apiKey": api_key,
     }
     resp = requests_mod.get(url, params=params, timeout=REQUEST_TIMEOUT_SEC)
@@ -105,14 +122,26 @@ def fetch_currents_articles(
         print("[WARN] Currents API rate limit reached; keeping cached news.")
         return []
     if resp.status_code != 200:
-        print(f"[WARN] Currents API returned HTTP {resp.status_code}; keeping cached news.")
-        return []
+        print(f"[WARN] Currents API /search returned HTTP {resp.status_code}; trying /latest-news.")
+        resp = requests_mod.get(
+            "https://api.currentsapi.services/v1/latest-news",
+            params={"country": "IN", "category": "business", "language": "en", "apiKey": api_key},
+            timeout=REQUEST_TIMEOUT_SEC,
+        )
+        if resp.status_code != 200:
+            print(f"[WARN] Currents API returned HTTP {resp.status_code}; keeping cached news.")
+            return []
 
     payload = resp.json()
     articles = payload.get("news", []) if isinstance(payload, dict) else []
     if not isinstance(articles, list):
         return []
-    return articles[:max_items]
+    relevant = [a for a in articles if isinstance(a, dict) and _is_market_relevant(a)]
+    # Fall back to business category items only if keyword search was overly strict
+    if not relevant:
+        print("[INFO] Strict market keyword filter matched 0 items; keeping cached news.")
+        return []
+    return relevant[:max_items]
 
 
 def summarize_with_gemini(
@@ -155,6 +184,19 @@ def summarize_with_gemini(
         },
         timeout=REQUEST_TIMEOUT_SEC,
     )
+    if resp.status_code == 404 and model != "gemini-flash-lite-latest":
+        fallback_endpoint = (
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent"
+        )
+        resp = requests_mod.post(
+            fallback_endpoint,
+            params={"key": gemini_api_key},
+            json={
+                "contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {"temperature": 0.1},
+            },
+            timeout=REQUEST_TIMEOUT_SEC,
+        )
     if resp.status_code != 200:
         print(f"[WARN] Gemini HTTP {resp.status_code} for '{title[:40]}...'")
         return None
