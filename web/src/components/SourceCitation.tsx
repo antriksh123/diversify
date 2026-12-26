@@ -17,8 +17,8 @@ export default function SourceCitation({
   className,
 }: SourceCitationProps) {
   const baseClasses = cn(
-    "inline-flex items-center gap-1 rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[11px] font-medium text-slate-600",
-    href && "hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900 transition-colors",
+    "inline-flex items-center gap-1 rounded border border-hairline bg-neutral-badge-bg px-2 py-0.5 text-[11px] font-medium text-muted",
+    href && "transition-colors hover:border-slate-300 hover:text-ink",
     className
   );
 
@@ -32,7 +32,7 @@ export default function SourceCitation({
         className={baseClasses}
       >
         <ExternalLink className="h-3 w-3 shrink-0 text-slate-400" aria-hidden="true" />
-        <span className="truncate max-w-[180px]">{label}</span>
+        <span className="max-w-[180px] truncate">{label}</span>
       </a>
     );
   }
@@ -40,7 +40,7 @@ export default function SourceCitation({
   return (
     <span className={baseClasses}>
       <FileText className="h-3 w-3 shrink-0 text-slate-400" aria-hidden="true" />
-      <span className="truncate max-w-[180px]">{label}</span>
+      <span className="max-w-[180px] truncate">{label}</span>
     </span>
   );
 }

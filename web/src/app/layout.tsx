@@ -5,9 +5,9 @@ import DisclaimerBanner from "@/components/DisclaimerBanner";
 import LaunchingSoonModal from "@/components/LaunchingSoonModal";
 
 export const metadata: Metadata = {
-  title: "Diversify — IPO KPI Scorecards, Market News & Portfolio Tracker",
+  title: "Diversify — Indian IPO Scorecards, Market News & Portfolio Tracker",
   description:
-    "Educational and informational Indian IPO KPI breakdowns, simplified market news, and allotment portfolio tracker compiled from public SEBI, DRHP, RHP, and stock exchange filings.",
+    "Structured Indian IPO KPI scorecards, filing-cited disclosures, IPO news, and allotment portfolio tracking compiled from public SEBI, DRHP, RHP, and stock exchange filings.",
 };
 
 export default function RootLayout({
@@ -17,11 +17,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="flex min-h-screen flex-col bg-slate-50 text-slate-900 antialiased">
+      <body className="flex min-h-screen flex-col bg-canvas text-ink antialiased">
         <LaunchingSoonModal />
         <TopNav />
         <div className="flex-1">{children}</div>
-        <DisclaimerBanner variant="footer" />
+        <DisclaimerBanner />
       </body>
     </html>
   );

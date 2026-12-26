@@ -2,8 +2,24 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-canvas: #f8fafc;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+  --color-text-primary: #0f172a;
+  --color-text-muted: #475569;
+  --color-accent: #1e3a8a;
+  --color-accent-soft: #eff6ff;
+  --color-positive: #047857;
+  --color-positive-bg: #ecfdf5;
+  --color-negative: #b91c1c;
+  --color-negative-bg: #fef2f2;
+  --color-neutral: #334155;
+  --color-neutral-bg: #f1f5f9;
+}
+
 html,
 body {
-  background-color: #f8fafc;
-  color: #0f172a;
+  background-color: var(--color-canvas);
+  color: var(--color-text-primary);
 }

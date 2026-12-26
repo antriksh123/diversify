@@ -87,7 +87,7 @@ export default function LaunchingSoonModal() {
         <button
           type="button"
           onClick={handleClose}
-          className="mt-6 rounded-lg bg-slate-900 px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800"
+          className="mt-6 min-h-[44px] rounded-lg bg-brand px-6 text-xs font-semibold text-white transition-opacity hover:opacity-95"
         >
           Explore Preview
         </button>

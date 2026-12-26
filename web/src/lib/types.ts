@@ -173,4 +173,4 @@ export interface CompanyScorecardPayload {
 }
 
 export const MANDATORY_DISCLAIMER =
-  "For educational and informational purposes only. Compiled strictly from publicly accessible SEBI, DRHP, RHP, and stock exchange filings. This platform does not offer investment advice, research reports, or securities recommendations. The creator is not a SEBI-registered Research Analyst (RA) or Investment Adviser (IA).";
+  "Disclaimer: Diversify is not a SEBI-registered investment advisor or research analyst. Information displayed on this platform is compiled from public filings and verified sources and does not constitute investment advice or a recommendation to buy, sell, or apply for any security. Please consult a qualified financial advisor before making investment decisions.";

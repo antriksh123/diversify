@@ -20,8 +20,8 @@ import {
   saveLocalWatchlist,
 } from "@/lib/auth-state";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
-import DisclaimerBanner from "./DisclaimerBanner";
 import AuthModal from "./AuthModal";
+import IpoCombobox from "./IpoCombobox";
 
 function loadPortfolioEntries(fallback: PortfolioHolding[]): PortfolioHolding[] {
   try {
@@ -49,8 +49,8 @@ function csvCell(val: string | number | null): string {
 }
 
 function gainColorClass(value: number | null): string {
-  if (value === null || value === 0) return "text-slate-700";
-  return value > 0 ? "text-emerald-700" : "text-rose-700";
+  if (value === null || value === 0) return "text-ink";
+  return value > 0 ? "text-positive" : "text-negative";
 }
 
 interface PortfolioClientProps {
@@ -341,14 +341,12 @@ export default function PortfolioClient({
             <button
               type="button"
               onClick={() => setAuthOpen(true)}
-              className="rounded-lg bg-slate-900 px-6 py-2.5 text-sm font-semibold text-white hover:bg-slate-800"
+              className="min-h-[44px] rounded-lg bg-brand px-6 text-sm font-semibold text-white hover:opacity-95"
             >
               Sign in / Beta Preview
             </button>
           </div>
         </div>
-
-        <DisclaimerBanner variant="header" />
 
         <AuthModal
           open={authOpen}
@@ -385,7 +383,7 @@ export default function PortfolioClient({
                 <button
                   type="button"
                   onClick={openAddModal}
-                  className="rounded-md bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
+                  className="min-h-[44px] rounded-lg bg-brand px-4 text-xs font-semibold text-white hover:opacity-95"
                 >
                   + Add Allotted IPO
                 </button>
@@ -393,7 +391,7 @@ export default function PortfolioClient({
                   type="button"
                   onClick={handleExportCsv}
                   disabled={holdings.length === 0}
-                  className="rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-50"
+                  className="min-h-[44px] rounded-lg border border-hairline bg-surface px-3.5 text-xs font-medium text-ink hover:bg-neutral-badge-bg disabled:opacity-50"
                 >
                   Export CSV
                 </button>
@@ -402,7 +400,7 @@ export default function PortfolioClient({
             <button
               type="button"
               onClick={handleSignOut}
-              className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100"
+              className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-hairline bg-surface px-3.5 text-xs font-medium text-muted hover:bg-neutral-badge-bg hover:text-ink"
             >
               <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               Sign out
@@ -411,41 +409,37 @@ export default function PortfolioClient({
         </div>
 
         {/* 2 Sub-Tabs: My Portfolio | My Watchlist */}
-        <div className="flex items-center gap-1 border-b border-slate-200">
+        <div className="flex items-center gap-1 border-b border-hairline">
           <button
             type="button"
             onClick={() => setSubTab("portfolio")}
-            className={`relative inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium ${
-              subTab === "portfolio"
-                ? "text-slate-900"
-                : "text-slate-500 hover:text-slate-800"
+            className={`relative inline-flex min-h-[44px] items-center gap-1.5 px-4 text-sm font-medium ${
+              subTab === "portfolio" ? "text-brand" : "text-muted hover:text-ink"
             }`}
           >
             <Briefcase className="h-4 w-4" aria-hidden="true" />
             <span>My Portfolio</span>
-            <span className="rounded-full bg-slate-100 px-1.5 py-0.5 text-[11px] tabular-nums text-slate-700">
+            <span className={`rounded-full px-2 py-0.5 text-[11px] tabular-nums ${subTab === "portfolio" ? "bg-brand-soft text-brand" : "bg-neutral-badge-bg text-neutral-badge"}`}>
               {holdings.length}
             </span>
             {subTab === "portfolio" && (
-              <span className="absolute inset-x-0 bottom-0 h-0.5 bg-slate-900" />
+              <span className="absolute inset-x-0 bottom-0 h-0.5 bg-brand" />
             )}
           </button>
           <button
             type="button"
             onClick={() => setSubTab("watchlist")}
-            className={`relative inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium ${
-              subTab === "watchlist"
-                ? "text-slate-900"
-                : "text-slate-500 hover:text-slate-800"
+            className={`relative inline-flex min-h-[44px] items-center gap-1.5 px-4 text-sm font-medium ${
+              subTab === "watchlist" ? "text-brand" : "text-muted hover:text-ink"
             }`}
           >
             <Bookmark className="h-4 w-4" aria-hidden="true" />
             <span>My Watchlist</span>
-            <span className="rounded-full bg-slate-100 px-1.5 py-0.5 text-[11px] tabular-nums text-slate-700">
+            <span className={`rounded-full px-2 py-0.5 text-[11px] tabular-nums ${subTab === "watchlist" ? "bg-brand-soft text-brand" : "bg-neutral-badge-bg text-neutral-badge"}`}>
               {watchlistItems.length}
             </span>
             {subTab === "watchlist" && (
-              <span className="absolute inset-x-0 bottom-0 h-0.5 bg-slate-900" />
+              <span className="absolute inset-x-0 bottom-0 h-0.5 bg-brand" />
             )}
           </button>
         </div>
@@ -533,8 +527,8 @@ export default function PortfolioClient({
                         h.quantity
                       );
                       return (
-                        <tr key={h.id} className="hover:bg-slate-50/70">
-                          <td className="px-3 py-2.5 font-medium text-slate-900">
+                    <tr key={h.id} className="hover:bg-canvas">
+                      <td className="sticky left-0 z-10 bg-surface px-3 py-2.5 font-medium text-ink">
                             {h.slug ? (
                               <Link
                                 href={`/ipo/${h.slug}`}
@@ -671,9 +665,7 @@ export default function PortfolioClient({
         </section>
       )}
 
-      <DisclaimerBanner variant="header" />
-
-      {/* Smart Add / Edit Modal (Smart Lot Dropdown, NO PAN/Demat) */}
+      {/* Smart Add / Edit Modal (Searchable Combobox + Lot Dropdown, NO PAN/Demat) */}
       {modalMode && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
@@ -697,21 +689,15 @@ export default function PortfolioClient({
 
             <form onSubmit={handleSave} className="mt-4 grid gap-3 sm:grid-cols-2">
               <div className="sm:col-span-2">
-                <label className="mb-1 block text-xs font-medium text-slate-700">
-                  Select Allotted / Listed IPO
+                <label className="mb-1 block text-xs font-medium text-ink">
+                  Search &amp; Select Allotted / Listed IPO
                 </label>
-                <select
-                  value={selectedSlug}
-                  onChange={(e) => handleIpoSelect(e.target.value)}
-                  className="w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm focus:border-slate-400 focus:outline-none"
-                >
-                  {listedIpos.slice(0, 120).map((ipo) => (
-                    <option key={ipo.slug} value={ipo.slug}>
-                      {ipo.company_name}
-                      {ipo.lot_size ? ` (1 lot = ${ipo.lot_size} sh)` : ""}
-                    </option>
-                  ))}
-                </select>
+                <IpoCombobox
+                  items={listedIpos}
+                  selectedSlug={selectedSlug}
+                  onSelect={handleIpoSelect}
+                  placeholder="Type company name, sector, or symbol..."
+                />
               </div>
 
               {selectedIpo?.lot_size ? (

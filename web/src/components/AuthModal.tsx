@@ -253,7 +253,7 @@ export default function AuthModal({
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-md bg-slate-900 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
+              className="min-h-[44px] w-full rounded-lg bg-brand text-xs font-semibold text-white hover:opacity-95 disabled:opacity-60"
             >
               {loading ? "Please wait..." : otpSent ? "Verify OTP" : "Send OTP"}
             </button>
@@ -276,7 +276,7 @@ export default function AuthModal({
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-md bg-slate-900 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
+              className="min-h-[44px] w-full rounded-lg bg-brand text-xs font-semibold text-white hover:opacity-95 disabled:opacity-60"
             >
               {loading ? "Sending..." : "Send Magic Sign-In Link"}
             </button>

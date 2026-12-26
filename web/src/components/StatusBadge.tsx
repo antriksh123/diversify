@@ -5,17 +5,16 @@ interface StatusBadgeProps {
 }
 
 const STYLE_MAP: Record<string, string> = {
-  Healthy:
-    "bg-emerald-50 text-emerald-700 border-emerald-200 ring-emerald-600/10",
-  Watch: "bg-amber-50 text-amber-800 border-amber-200 ring-amber-600/10",
-  "Red Flag": "bg-rose-50 text-rose-700 border-rose-200 ring-rose-600/10",
-  "N/A": "bg-slate-100 text-slate-600 border-slate-200 ring-slate-500/10",
+  Healthy: "bg-positive-bg text-positive border-emerald-200/80",
+  Watch: "bg-amber-50 text-amber-800 border-amber-200/80",
+  "Red Flag": "bg-negative-bg text-negative border-red-200/80",
+  "N/A": "bg-neutral-badge-bg text-neutral-badge border-hairline",
 };
 
 const DOT_MAP: Record<string, string> = {
-  Healthy: "bg-emerald-500",
-  Watch: "bg-amber-500",
-  "Red Flag": "bg-rose-500",
+  Healthy: "bg-positive",
+  Watch: "bg-amber-600",
+  "Red Flag": "bg-negative",
   "N/A": "bg-slate-400",
 };
 

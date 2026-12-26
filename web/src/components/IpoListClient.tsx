@@ -2,15 +2,15 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Calendar, Clock, Search } from "lucide-react";
+import { ArrowRight, Calendar, Clock } from "lucide-react";
 import {
   IpoLifecycleTab,
   IpoListItem,
   IpoSegment,
 } from "@/lib/types";
-import DisclaimerBanner from "./DisclaimerBanner";
 import SourceCitation from "./SourceCitation";
 import WatchlistButton from "./WatchlistButton";
+import SearchInput from "./SearchInput";
 
 interface IpoListClientProps {
   ipos: IpoListItem[];
@@ -86,12 +86,9 @@ export default function IpoListClient({ ipos }: IpoListClientProps) {
   const [page, setPage] = useState(1);
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
 
-  // Default to Live if any open issues exist, else Allotted
   useEffect(() => {
-    const hasLive = ipos.some((i) => getLifecycleTab(i) === "live");
-    if (hasLive) setLifecycle("live");
-    else if (ipos.some((i) => getLifecycleTab(i) === "upcoming")) {
-      // Keep Allotted or show Upcoming when user clicks; check counts visually
+    if (ipos.some((i) => getLifecycleTab(i) === "live")) {
+      setLifecycle("live");
     }
   }, [ipos]);
 
@@ -131,31 +128,37 @@ export default function IpoListClient({ ipos }: IpoListClientProps) {
   const startIdx = (safePage - 1) * PAGE_SIZE;
   const paginated = filtered.slice(startIdx, startIdx + PAGE_SIZE);
 
+  function resetFilters() {
+    setSegment("all");
+    setQuery("");
+    setPage(1);
+  }
+
   return (
     <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
       {/* Header */}
-      <header className="space-y-4">
+      <header className="space-y-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
               Indian IPOs &amp; Filing Scorecards
             </h1>
-            <p className="mt-1 text-sm text-slate-600">
-              Open access across upcoming, live, and allotted issues with
-              deterministic 14-KPI breakdowns and mandatory filing citations.
+            <p className="mt-1 text-sm text-muted">
+              Upcoming, live, and allotted issues with deterministic 14-KPI
+              breakdowns and verifiable filing citations.
             </p>
           </div>
-          <span className="w-fit shrink-0 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600">
-            No Login Required · Educational Only
+          <span className="w-fit shrink-0 rounded-full border border-hairline bg-neutral-badge-bg px-3 py-1 text-xs font-medium text-neutral-badge tabular-nums">
+            {ipos.length} Public Filings Tracked
           </span>
         </div>
 
-        {/* Master Toggle: All | Mainboard | SME */}
+        {/* Search + Master Toggle: All | Mainboard | SME */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div
             role="group"
             aria-label="IPO segment filter"
-            className="inline-flex w-fit rounded-lg border border-slate-200 bg-slate-100 p-1"
+            className="inline-flex w-fit rounded-lg border border-hairline bg-neutral-badge-bg p-1"
           >
             {SEGMENTS.map((seg) => {
               const active = segment === seg.key;
@@ -167,10 +170,10 @@ export default function IpoListClient({ ipos }: IpoListClientProps) {
                     setSegment(seg.key);
                     setPage(1);
                   }}
-                  className={`rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`min-h-[38px] rounded-md px-4 text-xs font-semibold transition-colors ${
                     active
-                      ? "bg-white text-slate-900 shadow-sm"
-                      : "text-slate-600 hover:text-slate-900"
+                      ? "bg-brand text-white shadow-sm"
+                      : "text-muted hover:text-ink"
                   }`}
                 >
                   {seg.label}
@@ -179,27 +182,20 @@ export default function IpoListClient({ ipos }: IpoListClientProps) {
             })}
           </div>
 
-          <div className="relative w-full sm:w-72">
-            <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400"
-              aria-hidden="true"
-            />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setPage(1);
-              }}
-              placeholder="Search company, ticker, or sector..."
-              aria-label="Search IPOs"
-              className="w-full rounded-lg border border-slate-200 bg-white py-1.5 pl-8 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
-            />
-          </div>
+          <SearchInput
+            value={query}
+            onChange={(val) => {
+              setQuery(val);
+              setPage(1);
+            }}
+            placeholder="Filter by company, sector, or symbol..."
+            ariaLabel="Filter IPOs by company name, sector, or symbol"
+            className="sm:w-80"
+          />
         </div>
 
         {/* 3 Lifecycle Sub-Tabs: Upcoming | Live | Allotted */}
-        <div className="flex items-center gap-1 border-b border-slate-200">
+        <div className="flex items-center gap-1 overflow-x-auto border-b border-hairline">
           {LIFECYCLE_TABS.map((tab) => {
             const active = lifecycle === tab.key;
             return (
@@ -210,24 +206,22 @@ export default function IpoListClient({ ipos }: IpoListClientProps) {
                   setLifecycle(tab.key);
                   setPage(1);
                 }}
-                className={`relative inline-flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-medium transition-colors ${
-                  active
-                    ? "text-slate-900"
-                    : "text-slate-500 hover:text-slate-800"
+                className={`relative inline-flex min-h-[44px] shrink-0 items-center gap-1.5 px-4 text-sm font-medium transition-colors ${
+                  active ? "text-brand" : "text-muted hover:text-ink"
                 }`}
               >
                 <span>{tab.label}</span>
                 <span
-                  className={`rounded-full px-1.5 py-0.5 text-[11px] tabular-nums ${
+                  className={`rounded-full px-2 py-0.5 text-[11px] tabular-nums ${
                     active
-                      ? "bg-slate-900 text-white"
-                      : "bg-slate-100 text-slate-600"
+                      ? "bg-brand-soft text-brand"
+                      : "bg-neutral-badge-bg text-neutral-badge"
                   }`}
                 >
                   {tabCounts[tab.key]}
                 </span>
                 {active && (
-                  <span className="absolute inset-x-0 bottom-0 h-0.5 bg-slate-900" />
+                  <span className="absolute inset-x-0 bottom-0 h-0.5 bg-brand" />
                 )}
               </button>
             );
@@ -237,13 +231,21 @@ export default function IpoListClient({ ipos }: IpoListClientProps) {
 
       {/* IPO Cards Grid */}
       {filtered.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center">
-          <p className="text-sm font-medium text-slate-700">
-            No {lifecycle} {segment === "all" ? "" : segment + " "}IPOs found.
+        <div className="rounded-xl border border-dashed border-hairline bg-surface p-10 text-center">
+          <p className="text-sm font-semibold text-ink">
+            No {lifecycle} {segment === "all" ? "" : segment + " "}IPOs match
+            your filter.
           </p>
-          <p className="mt-1 text-xs text-slate-500">
-            Try switching segment or lifecycle tabs above.
+          <p className="mt-1 text-xs text-muted">
+            Adjust your search term or reset filters to view all tracked issues.
           </p>
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="mt-4 min-h-[44px] rounded-lg border border-hairline bg-brand-soft px-4 text-xs font-semibold text-brand hover:bg-blue-100"
+          >
+            Reset Filters
+          </button>
         </div>
       ) : (
         <>
@@ -256,12 +258,12 @@ export default function IpoListClient({ ipos }: IpoListClientProps) {
                 ? `${ipo.filing_type} Filing`
                 : ipo.ticker
                 ? `NSE: ${ipo.ticker.split(":")[0]}`
-                : `${ipo.filing_type} (Public Filing)`;
+                : `${ipo.filing_type} Filing`;
 
               return (
                 <article
                   key={ipo.slug}
-                  className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:border-slate-300 hover:shadow-md"
+                  className="group flex flex-col justify-between rounded-xl border border-hairline bg-surface p-5 transition-colors hover:border-slate-300"
                 >
                   <div>
                     {/* Top Row: Badges + Watchlist */}
@@ -270,10 +272,10 @@ export default function IpoListClient({ ipos }: IpoListClientProps) {
                         <span
                           className={`inline-flex items-center rounded-full border px-2 py-0.5 ${
                             tab === "live"
-                              ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                              ? "border-emerald-200/80 bg-positive-bg text-positive"
                               : tab === "upcoming"
-                              ? "border-slate-300 bg-slate-100 text-slate-700"
-                              : "border-slate-200 bg-slate-50 text-slate-600"
+                              ? "border-blue-200/80 bg-brand-soft text-brand"
+                              : "border-hairline bg-neutral-badge-bg text-neutral-badge"
                           }`}
                         >
                           {tab === "live"
@@ -282,10 +284,10 @@ export default function IpoListClient({ ipos }: IpoListClientProps) {
                             ? "Upcoming"
                             : "Allotted / Listed"}
                         </span>
-                        <span className="rounded border border-slate-200 bg-white px-1.5 py-0.5 uppercase text-slate-600">
+                        <span className="rounded border border-hairline bg-neutral-badge-bg px-1.5 py-0.5 uppercase text-neutral-badge">
                           {seg}
                         </span>
-                        <span className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-slate-600">
+                        <span className="rounded border border-hairline bg-surface px-1.5 py-0.5 text-muted">
                           {ipo.sector}
                         </span>
                       </div>
@@ -293,16 +295,17 @@ export default function IpoListClient({ ipos }: IpoListClientProps) {
                         slug={ipo.slug}
                         companyName={ipo.company_name}
                         compact
+                        className="min-h-[36px] min-w-[36px] justify-center"
                       />
                     </div>
 
                     {/* Title */}
                     <Link href={`/ipo/${ipo.slug}`} className="mt-3 block">
-                      <h2 className="text-lg font-bold tracking-tight text-slate-900 group-hover:text-slate-700">
+                      <h2 className="text-lg font-bold tracking-tight text-ink group-hover:text-brand">
                         {ipo.company_name}
                       </h2>
                       {ipo.ticker && (
-                        <p className="mt-0.5 font-mono text-[11px] text-slate-500">
+                        <p className="mt-0.5 font-mono text-[11px] text-muted">
                           {ipo.ticker}
                         </p>
                       )}
@@ -311,27 +314,27 @@ export default function IpoListClient({ ipos }: IpoListClientProps) {
                     {/* Tab-Specific Card Body */}
                     {tab === "upcoming" && (
                       <>
-                        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted">
                           {ipo.note}
                         </p>
-                        <div className="mt-3 grid grid-cols-3 gap-2 rounded-lg border border-slate-100 bg-slate-50 px-3 py-2.5 text-xs">
+                        <div className="mt-3 grid grid-cols-3 gap-2 rounded-lg border border-hairline bg-canvas px-3 py-2.5 text-xs">
                           <div>
-                            <div className="text-[11px] text-slate-500">Issue Size</div>
-                            <div className="mt-0.5 font-semibold tabular-nums text-slate-900">
+                            <div className="text-[11px] text-muted">Issue Size</div>
+                            <div className="mt-0.5 font-semibold tabular-nums text-ink">
                               {ipo.issue_size_cr > 0
                                 ? `₹${ipo.issue_size_cr.toLocaleString("en-IN")} Cr`
                                 : "TBA"}
                             </div>
                           </div>
                           <div>
-                            <div className="text-[11px] text-slate-500">Expected Dates</div>
-                            <div className="mt-0.5 font-semibold text-slate-900">
+                            <div className="text-[11px] text-muted">Expected</div>
+                            <div className="mt-0.5 font-semibold tabular-nums text-ink">
                               {formatDate(ipo.open_date)}
                             </div>
                           </div>
                           <div>
-                            <div className="text-[11px] text-slate-500">Lot Size</div>
-                            <div className="mt-0.5 font-semibold tabular-nums text-slate-900">
+                            <div className="text-[11px] text-muted">Lot Size</div>
+                            <div className="mt-0.5 font-semibold tabular-nums text-ink">
                               {ipo.lot_size ? `${ipo.lot_size} sh` : "TBA"}
                             </div>
                           </div>
@@ -341,14 +344,14 @@ export default function IpoListClient({ ipos }: IpoListClientProps) {
 
                     {tab === "live" && (
                       <>
-                        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-emerald-200/80 bg-emerald-50/50 px-3 py-2 text-xs">
+                        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-blue-200/80 bg-brand-soft px-3 py-2 text-xs">
                           <div>
-                            <span className="text-slate-500">Price Band: </span>
-                            <span className="font-semibold tabular-nums text-slate-900">
+                            <span className="text-muted">Price Band: </span>
+                            <span className="font-semibold tabular-nums text-ink">
                               {ipo.issue_price_label}
                             </span>
                           </div>
-                          <span className="inline-flex items-center gap-1 font-semibold tabular-nums text-emerald-800">
+                          <span className="inline-flex items-center gap-1 font-semibold tabular-nums text-brand">
                             <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                             {computeCountdownLabel(ipo.close_date, nowMs)}
                           </span>
@@ -360,20 +363,17 @@ export default function IpoListClient({ ipos }: IpoListClientProps) {
                               label: "sNII",
                               value: ipo.subscription.snii ?? ipo.subscription.nii,
                             },
-                            {
-                              label: "bNII",
-                              value: ipo.subscription.bnii ?? null,
-                            },
+                            { label: "bNII", value: ipo.subscription.bnii ?? null },
                             { label: "QIB", value: ipo.subscription.qib },
                           ].map((col) => (
                             <div
                               key={col.label}
-                              className="rounded-md border border-slate-200 bg-white px-2 py-1.5"
+                              className="rounded-md border border-hairline bg-canvas px-2 py-1.5"
                             >
-                              <div className="text-[10px] font-medium text-slate-500">
+                              <div className="text-[10px] font-medium text-muted">
                                 {col.label}
                               </div>
-                              <div className="mt-0.5 font-bold tabular-nums text-slate-900">
+                              <div className="mt-0.5 font-bold tabular-nums text-ink">
                                 {formatMultiple(col.value)}
                               </div>
                             </div>
@@ -384,20 +384,20 @@ export default function IpoListClient({ ipos }: IpoListClientProps) {
 
                     {tab === "allotted" && (
                       <div className="mt-3 space-y-2.5">
-                        <div className="grid grid-cols-3 gap-2 rounded-lg border border-slate-100 bg-slate-50 px-3 py-2.5 text-xs">
+                        <div className="grid grid-cols-3 gap-2 rounded-lg border border-hairline bg-canvas px-3 py-2.5 text-xs">
                           <div>
-                            <div className="text-[11px] text-slate-500">Issue Price</div>
-                            <div className="mt-0.5 font-semibold tabular-nums text-slate-900">
+                            <div className="text-[11px] text-muted">Issue Price</div>
+                            <div className="mt-0.5 font-semibold tabular-nums text-ink">
                               {ipo.issue_price
                                 ? `₹${ipo.issue_price.toLocaleString("en-IN")}`
                                 : ipo.issue_price_label}
                             </div>
                           </div>
                           <div>
-                            <div className="text-[11px] text-slate-500">
+                            <div className="text-[11px] text-muted">
                               {ipo.listing_price ? "Listing Price" : "Latest Price"}
                             </div>
-                            <div className="mt-0.5 font-semibold tabular-nums text-slate-900">
+                            <div className="mt-0.5 font-semibold tabular-nums text-ink">
                               {ipo.listing_price || ipo.current_price
                                 ? `₹${(ipo.listing_price ?? ipo.current_price)!.toLocaleString("en-IN", {
                                     minimumFractionDigits: 2,
@@ -407,15 +407,15 @@ export default function IpoListClient({ ipos }: IpoListClientProps) {
                             </div>
                           </div>
                           <div>
-                            <div className="text-[11px] text-slate-500">
+                            <div className="text-[11px] text-muted">
                               {ipo.listing_price ? "Listing Delta" : "Price Delta"}
                             </div>
                             {gain ? (
                               <div
-                                className={`mt-0.5 font-semibold tabular-nums ${
+                                className={`mt-0.5 inline-flex rounded px-1.5 py-0.5 font-semibold tabular-nums ${
                                   gain.pct >= 0
-                                    ? "text-emerald-700"
-                                    : "text-rose-700"
+                                    ? "bg-positive-bg text-positive"
+                                    : "bg-negative-bg text-negative"
                                 }`}
                               >
                                 {gain.pct >= 0 ? "+" : ""}
@@ -429,14 +429,12 @@ export default function IpoListClient({ ipos }: IpoListClientProps) {
                           </div>
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-500">
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-muted tabular-nums">
                           <span className="inline-flex items-center gap-1">
                             <Calendar className="h-3 w-3 text-slate-400" aria-hidden="true" />
                             Allotment: {formatDate(ipo.allotment_date ?? ipo.close_date)}
                           </span>
-                          <span>
-                            Listed: {formatDate(ipo.listing_date)}
-                          </span>
+                          <span>Listed: {formatDate(ipo.listing_date)}</span>
                           {ipo.anchor_unlock_30d && (
                             <span>
                               Anchor Unlock: {formatDate(ipo.anchor_unlock_30d)}
@@ -447,12 +445,12 @@ export default function IpoListClient({ ipos }: IpoListClientProps) {
                     )}
                   </div>
 
-                  {/* Card Footer: Mandatory Source Citation + Open X-Ray */}
-                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs">
+                  {/* Card Footer */}
+                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-hairline pt-3 text-xs">
                     <SourceCitation label={sourceLabel} href={ipo.filing_url} />
                     <Link
                       href={`/ipo/${ipo.slug}`}
-                      className="inline-flex shrink-0 items-center gap-1 font-semibold text-slate-900 hover:text-slate-600"
+                      className="inline-flex min-h-[36px] shrink-0 items-center gap-1 font-semibold text-brand hover:underline"
                     >
                       Open X-Ray
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -464,16 +462,14 @@ export default function IpoListClient({ ipos }: IpoListClientProps) {
           </div>
 
           {/* Pagination */}
-          <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-4 text-xs text-slate-600 sm:flex-row">
+          <div className="flex flex-col items-center justify-between gap-3 border-t border-hairline pt-4 text-xs text-muted sm:flex-row">
             <span className="tabular-nums">
               Showing{" "}
-              <span className="font-semibold text-slate-900">
+              <span className="font-semibold text-ink">
                 {startIdx + 1}–{Math.min(startIdx + PAGE_SIZE, filtered.length)}
               </span>{" "}
               of{" "}
-              <span className="font-semibold text-slate-900">
-                {filtered.length}
-              </span>{" "}
+              <span className="font-semibold text-ink">{filtered.length}</span>{" "}
               IPO{filtered.length === 1 ? "" : "s"}
             </span>
             {totalPages > 1 && (
@@ -482,18 +478,18 @@ export default function IpoListClient({ ipos }: IpoListClientProps) {
                   type="button"
                   disabled={safePage <= 1}
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  className="rounded-md border border-slate-200 bg-white px-3 py-1 font-medium text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="min-h-[44px] rounded-lg border border-hairline bg-surface px-4 font-medium text-ink hover:bg-neutral-badge-bg disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   ← Previous
                 </button>
-                <span className="tabular-nums text-slate-500">
+                <span className="tabular-nums text-muted">
                   Page {safePage} of {totalPages}
                 </span>
                 <button
                   type="button"
                   disabled={safePage >= totalPages}
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                  className="rounded-md border border-slate-200 bg-white px-3 py-1 font-medium text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="min-h-[44px] rounded-lg border border-hairline bg-surface px-4 font-medium text-ink hover:bg-neutral-badge-bg disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   Next →
                 </button>
@@ -502,10 +498,6 @@ export default function IpoListClient({ ipos }: IpoListClientProps) {
           </div>
         </>
       )}
-
-      <div className="pt-2">
-        <DisclaimerBanner variant="header" />
-      </div>
     </div>
   );
 }

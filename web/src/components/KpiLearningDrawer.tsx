@@ -47,10 +47,10 @@ export default function KpiLearningDrawer({
       {/* Slide-over panel */}
       <aside className="relative z-10 flex h-full w-full max-w-lg flex-col overflow-hidden bg-white shadow-2xl">
         {/* Drawer Header */}
-        <div className="border-b border-slate-200 px-6 py-5">
+        <div className="border-b border-hairline px-6 py-5">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+              <p className="text-xs font-semibold uppercase tracking-wider text-brand">
                 {guide.category} · Embedded Learning Guide
               </p>
               <h2
@@ -66,7 +66,7 @@ export default function KpiLearningDrawer({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-md border border-slate-200 p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-800"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-hairline text-muted hover:bg-neutral-badge-bg hover:text-ink"
               aria-label="Close panel"
             >
               <svg
@@ -199,9 +199,8 @@ export default function KpiLearningDrawer({
         </div>
 
         {/* Drawer Footer */}
-        <div className="border-t border-slate-200 bg-slate-50 px-6 py-3 text-[11px] leading-snug text-slate-500">
-          Deterministic Python calculation from audited filing line items.
-          Educational reference only — not investment advice.
+        <div className="border-t border-hairline bg-canvas px-6 py-3 text-[11px] leading-snug text-muted">
+          Deterministic calculation from cited public filing line items.
         </div>
       </aside>
     </div>

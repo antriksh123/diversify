@@ -10,7 +10,6 @@ import {
   PeerComparisonRow,
 } from "@/lib/types";
 import { KPI_CATEGORIES, formatKpiValue } from "@/lib/kpi-guide";
-import DisclaimerBanner from "./DisclaimerBanner";
 import StatusBadge from "./StatusBadge";
 import KpiLearningDrawer from "./KpiLearningDrawer";
 import SourceCitation from "./SourceCitation";
@@ -204,15 +203,15 @@ export default function ScorecardClient({
 
             {/* PRESERVED Neutral Status Summary Counts */}
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 md:shrink-0">
-              <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-center">
-                <div className="text-lg font-bold tabular-nums text-emerald-700">
+              <div className="rounded-lg border border-emerald-200/80 bg-positive-bg px-3 py-2 text-center">
+                <div className="text-lg font-bold tabular-nums text-positive">
                   {counts.Healthy}
                 </div>
-                <div className="text-[11px] font-medium text-emerald-800">
+                <div className="text-[11px] font-medium text-positive">
                   Healthy
                 </div>
               </div>
-              <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-center">
+              <div className="rounded-lg border border-amber-200/80 bg-amber-50 px-3 py-2 text-center">
                 <div className="text-lg font-bold tabular-nums text-amber-800">
                   {counts.Watch}
                 </div>
@@ -220,32 +219,27 @@ export default function ScorecardClient({
                   Watch
                 </div>
               </div>
-              <div className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-center">
-                <div className="text-lg font-bold tabular-nums text-rose-700">
+              <div className="rounded-lg border border-red-200/80 bg-negative-bg px-3 py-2 text-center">
+                <div className="text-lg font-bold tabular-nums text-negative">
                   {counts["Red Flag"]}
                 </div>
-                <div className="text-[11px] font-medium text-rose-800">
+                <div className="text-[11px] font-medium text-negative">
                   Red Flag
                 </div>
               </div>
-              <div className="rounded-lg border border-slate-200 bg-slate-100 px-3 py-2 text-center">
-                <div className="text-lg font-bold tabular-nums text-slate-700">
+              <div className="rounded-lg border border-hairline bg-neutral-badge-bg px-3 py-2 text-center">
+                <div className="text-lg font-bold tabular-nums text-neutral-badge">
                   {counts["N/A"]}
                 </div>
-                <div className="text-[11px] font-medium text-slate-600">
+                <div className="text-[11px] font-medium text-muted">
                   N/A
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Mandatory Non-Advisory Disclaimer below header */}
-          <div className="mt-5">
-            <DisclaimerBanner variant="header" />
-          </div>
-
           {/* 4 Progressive-Disclosure Sub-Tabs */}
-          <div className="mt-5 flex overflow-x-auto border-b border-slate-200">
+          <div className="mt-6 flex overflow-x-auto border-b border-hairline">
             {XRAY_TABS.map((tab) => {
               const active = activeTab === tab.key;
               return (
@@ -253,15 +247,13 @@ export default function ScorecardClient({
                   key={tab.key}
                   type="button"
                   onClick={() => setActiveTab(tab.key)}
-                  className={`relative shrink-0 px-4 py-2.5 text-sm font-medium transition-colors ${
-                    active
-                      ? "text-slate-900"
-                      : "text-slate-500 hover:text-slate-800"
+                  className={`relative min-h-[44px] shrink-0 px-4 text-sm font-medium transition-colors ${
+                    active ? "text-brand" : "text-muted hover:text-ink"
                   }`}
                 >
                   {tab.label}
                   {active && (
-                    <span className="absolute inset-x-0 bottom-0 h-0.5 bg-slate-900" />
+                    <span className="absolute inset-x-0 bottom-0 h-0.5 bg-brand" />
                   )}
                 </button>
               );
@@ -551,8 +543,8 @@ export default function ScorecardClient({
                             field: "accounts_receivable",
                           },
                         ].map((metric) => (
-                          <tr key={metric.field} className="hover:bg-slate-50/70">
-                            <td className="px-3 py-2 font-medium text-slate-800">
+                        <tr key={metric.field} className="hover:bg-canvas">
+                            <td className="sticky left-0 z-10 bg-surface px-3 py-2.5 font-medium text-ink">
                               {metric.label}
                             </td>
                             {last3Years.map((row) => {
@@ -804,10 +796,10 @@ export default function ScorecardClient({
                       <tr
                         key={peer.company_name}
                         className={
-                          peer.is_issuer ? "bg-slate-50 font-semibold" : "hover:bg-slate-50/70"
+                          peer.is_issuer ? "bg-brand-soft/60 font-semibold" : "hover:bg-canvas"
                         }
                       >
-                        <td className="px-3 py-2.5 text-slate-900">
+                        <td className="sticky left-0 z-10 bg-surface px-3 py-2.5 text-ink">
                           <div>{peer.company_name}</div>
                           {peer.ticker && (
                             <div className="font-mono text-[10px] font-normal text-slate-500">

@@ -64,24 +64,39 @@ project-stock-analyser/
 
 ---
 
-## 2. Non-Negotiable Preservation Rules
+## 2. Non-Negotiable Preservation Rules & Progressive Color Theme
 
+### Preservation Rules
 1. **Preserve the Existing KPI Scorecard & KPI Cards:**
-   - The visual card anatomy in `ScorecardClient.tsx` (`rounded-xl border border-slate-200 bg-white p-5 shadow-sm`, display name, neutral `StatusBadge`, bold `tabular-nums` value, fiscal year, monospace plugged-in formula, footer citation badge + `"Learn more →"`) **must stay intact**.
-   - Enhancements are strictly additive:
-     - **Embedded KPI Learning Guide info icon (`Info` from `lucide-react`)** on every card opening `KpiLearningDrawer.tsx`.
-     - **Mandatory source citation pill (`SourceCitation.tsx`)** on every KPI card, disclosure, financial table header, peer metric, and news card.
-     - **Progressive disclosure** via 4 sub-tabs on `/ipo/[slug]` (`Snapshot`, `Financials`, `Objects & Risks`, `Peer Comparison`).
-2. **Design System (Calm, High-Trust Fintech):**
-   - Neutral surfaces: `#f8fafc` (`bg-slate-50`) page canvas, crisp white cards, `slate-200` borders, dark `slate-900` typography.
-   - Directional color discipline: emerald/green and rose/red are reserved **only** for directional deltas (P&L, growth/decline) and neutral threshold pills (`Healthy`, `Watch`, `Red Flag`).
-   - All financial figures use `tabular-nums` (tabular lining numerals).
-   - Icons via `lucide-react` (`shadcn/ui`-compatible `cn()` utility in `src/lib/cn.ts`).
-   - Zero F&O widgets, flashing tickers, auto-playing video, or ad pop-ups.
-3. **Compliance & Attribution:**
-   - Zero advisory/speculative words (`Buy`, `Sell`, `Apply`, `Avoid`, listing-gain predictions, `GMP`).
-   - Every page renders `DisclaimerBanner` in the persistent footer (and below page headers).
-   - Every KPI, financial row, risk bullet, object of the issue, and news card carries a `source_page` reference or verified external publisher link.
+   - The visual card anatomy in `ScorecardClient.tsx` (`rounded-xl border border-slate-200 bg-white p-5`, display name, neutral `StatusBadge`, bold `tabular-nums` value, fiscal year, monospace plugged-in formula, footer citation badge + `"Learn more →"`) **must stay intact**.
+   - Enhancements are strictly additive: `Info` learning-guide icon, `SourceCitation` badge, and 4 progressive-disclosure sub-tabs on `/ipo/[slug]` (`Snapshot`, `Financials`, `Objects & Risks`, `Peer Comparison`).
+
+### Progressive Standardized Color Tokens (`web/src/app/globals.css` & `web/tailwind.config.js`)
+
+| Token / Role | CSS Var / Tailwind | Hex Value | Usage |
+| :--- | :--- | :--- | :--- |
+| **Background Canvas** | `--color-canvas` / `bg-canvas` | `#F8FAFC` | Primary page background |
+| **Surface / Card** | `--color-surface` / `bg-surface` | `#FFFFFF` | Cards, KPI Scorecard, tables, drawers |
+| **Subtle Border / Divider** | `--color-border` / `border-hairline` | `#E2E8F0` | Hairline borders instead of heavy shadows |
+| **Primary Text** | `--color-text-primary` / `text-ink` | `#0F172A` | Headings, company names, primary numbers |
+| **Secondary / Muted Text** | `--color-text-muted` / `text-muted` | `#475569` | Labels, captions, dates, source pills |
+| **Primary Brand Accent** | `--color-accent` / `bg-brand`, `text-brand` | `#1E3A8A` | Active tabs, primary buttons, focus states |
+| **Soft Accent Tint** | `--color-accent-soft` / `bg-brand-soft` | `#EFF6FF` | Active filter pills, highlight tints |
+| **Positive Delta** | `--color-positive` / `text-positive` on `bg-positive-bg` | `#047857` on `#ECFDF5` | Growth, profit, positive delta (sparingly) |
+| **Negative / Risk Delta** | `--color-negative` / `text-negative` on `bg-negative-bg` | `#B91C1C` on `#FEF2F2` | Decline, loss, high-risk flags (sparingly) |
+| **Neutral / Info Badge** | `--color-neutral` / `text-neutral-badge` on `bg-neutral-badge-bg` | `#334155` on `#F1F5F9` | Segment tags, lifecycle badges, source pills |
+
+### UX & UI Component Patterns
+- **UI Utilities:** `lucide-react` icons + `clsx` & `tailwind-merge` via `src/lib/cn.ts` (`shadcn/ui` convention).
+- **Tabular Numerals:** All prices, percentages, multiples, dates, and financial ratios use `tabular-nums`.
+- **Mobile-First Touch Zones:** Minimum `44×44 px` touch targets on tabs, inputs, pagination, and action buttons; sticky first column on horizontally scrollable tables.
+- **Searchable Filters & Comboboxes:**
+  - Reusable `src/components/SearchInput.tsx` (type-to-filter with clear `×` button) powers both **IPO** (company, sector, symbol) and **IPO News** (company, keyword, headline).
+  - Reusable `src/components/IpoCombobox.tsx` (manual typing + filtered dropdown) powers **My Portfolio → Add Allotted IPO**.
+- **Single Footer Disclaimer Rule:**
+  - Zero inline/top/card/drawer disclaimers across the site, and zero `"for educational purposes only"` copy.
+  - Render **one** clean, understated disclaimer exclusively in the global footer (`src/components/DisclaimerBanner.tsx` mounted once in `src/app/layout.tsx`).
+- **Source Attribution:** Every KPI, financial row, risk bullet, object of the issue, peer row, and news card carries a `SourceCitation` badge or verified external link.
 
 ---
 
